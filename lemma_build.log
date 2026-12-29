@@ -1,0 +1,6 @@
+ℹ [4/5] Built Lemma
+info: ././././Lemma.lean:20:0: 'OddRamsey.no_monochromatic_valid' depends on axioms: [propext, Quot.sound]
+info: ././././Lemma.lean:67:0: 'OddRamsey.no_valid_k7_r2_bv' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Lemma.lean:103:0: 'OddRamsey.no_valid_k7_r2' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Lemma.lean:115:0: 'OddRamsey.valid_implies_encoded_valid' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Build completed successfully.

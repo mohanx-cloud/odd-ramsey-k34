@@ -1,0 +1,2 @@
+n=7: UNSAT after 262144 zero-sum signatures
+n=8: SAT after 299594 zero-sum signatures; witness=(1, 1, 1, 1, 1, 1, 1, 1)

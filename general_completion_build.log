@@ -1,0 +1,21 @@
+ℹ [4/11] Replayed Lemma
+info: ././././Lemma.lean:20:0: 'OddRamsey.no_monochromatic_valid' depends on axioms: [propext, Quot.sound]
+info: ././././Lemma.lean:67:0: 'OddRamsey.no_valid_k7_r2_bv' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Lemma.lean:103:0: 'OddRamsey.no_valid_k7_r2' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Lemma.lean:115:0: 'OddRamsey.valid_implies_encoded_valid' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+ℹ [6/11] Replayed GeneralR2
+info: ././././GeneralR2.lean:28:0: 'OddRamsey.no_valid_r2_of_seven' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+ℹ [8/11] Built GeneralR4
+info: ././././GeneralR4.lean:27:0: 'OddRamsey.fifteen_cut_signature_sum' depends on axioms: [propext]
+info: ././././GeneralR4.lean:28:0: 'OddRamsey.fifteen_cuts_all_nonzero' depends on axioms: [propext]
+info: ././././GeneralR4.lean:29:0: 'OddRamsey.other_cut_zero' depends on axioms: [propext]
+ℹ [10/11] Built GeneralR2Kst
+info: ././././GeneralR2Kst.lean:128:0: 'OddRamsey.validKst_restrict' depends on axioms: [Quot.sound]
+info: ././././GeneralR2Kst.lean:129:0: 'OddRamsey.odd_binary_color' depends on axioms: [propext, Quot.sound]
+info: ././././GeneralR2Kst.lean:130:0: 'OddRamsey.count_parity' depends on axioms: [propext, Quot.sound]
+info: ././././GeneralR2Kst.lean:131:0: 'OddRamsey.valid_copy_color1' depends on axioms: [propext, Quot.sound]
+info: ././././GeneralR2Kst.lean:133:0: 'OddRamsey.crossing_xor' does not depend on any axioms
+info: ././././GeneralR2Kst.lean:134:0: 'OddRamsey.even_edge_incidence' does not depend on any axioms
+info: ././././GeneralR2Kst.lean:135:0: 'OddRamsey.crossing_double_count' depends on axioms: [propext]
+info: ././././GeneralR2Kst.lean:136:0: 'OddRamsey.parity_obstruction' depends on axioms: [propext]
+Build completed successfully.

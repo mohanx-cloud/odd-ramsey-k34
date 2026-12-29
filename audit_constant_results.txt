@@ -1,0 +1,11 @@
+saved witness: {'n': 7, 'r': 5, 'valid': True, 'even_K34': 0, 'neighborhoods': 64, 'balanced_lower': 28, 'pair_lower_scaled_by_6': 56, 'conditional_upper': 140, 'max_neighborhoods_per_triple': 4}
+synthetic example: {'n': 7, 'r': 2, 'valid': False, 'even_K34': 15, 'neighborhoods': 140, 'balanced_lower': 140, 'pair_lower_scaled_by_6': 336, 'conditional_upper': 140, 'max_neighborhoods_per_triple': 4}
+synthetic example: {'n': 7, 'r': 3, 'valid': False, 'even_K34': 7, 'neighborhoods': 98, 'balanced_lower': 84, 'pair_lower_scaled_by_6': 168, 'conditional_upper': 140, 'max_neighborhoods_per_triple': 4}
+synthetic example: {'n': 7, 'r': 4, 'valid': False, 'even_K34': 3, 'neighborhoods': 82, 'balanced_lower': 56, 'pair_lower_scaled_by_6': 112, 'conditional_upper': 140, 'max_neighborhoods_per_triple': 4}
+synthetic example: {'n': 7, 'r': 5, 'valid': False, 'even_K34': 5, 'neighborhoods': 72, 'balanced_lower': 28, 'pair_lower_scaled_by_6': 56, 'conditional_upper': 140, 'max_neighborhoods_per_triple': 3}
+synthetic example: {'n': 8, 'r': 3, 'valid': False, 'even_K34': 68, 'neighborhoods': 202, 'balanced_lower': 184, 'pair_lower_scaled_by_6': 400, 'conditional_upper': 280, 'max_neighborhoods_per_triple': 5}
+synthetic example: {'n': 8, 'r': 5, 'valid': False, 'even_K34': 18, 'neighborhoods': 163, 'balanced_lower': 80, 'pair_lower_scaled_by_6': 160, 'conditional_upper': 280, 'max_neighborhoods_per_triple': 5}
+synthetic example: {'n': 10, 'r': 4, 'valid': False, 'even_K34': 502, 'neighborhoods': 523, 'balanced_lower': 400, 'pair_lower_scaled_by_6': 840, 'conditional_upper': 720, 'max_neighborhoods_per_triple': 7}
+synthetic example: {'n': 10, 'r': 7, 'valid': False, 'even_K34': 79, 'neighborhoods': 338, 'balanced_lower': 140, 'pair_lower_scaled_by_6': 280, 'conditional_upper': 840, 'max_neighborhoods_per_triple': 6}
+monochromatic synthetic: {'n': 9, 'r': 4, 'valid': False, 'even_K34': 1260, 'neighborhoods': 504, 'balanced_lower': 216, 'pair_lower_scaled_by_6': 432, 'conditional_upper': 504, 'max_neighborhoods_per_triple': 6}
+PASS: 320 random synthetic colorings; valid among them: 1.

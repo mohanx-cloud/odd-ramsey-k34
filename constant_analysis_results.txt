@@ -1,0 +1,10 @@
+Self-test: explicit star counts and degree-balancing DP passed.
+n  pair_bound  pair/sqrt(n)  exact_bound  exact/sqrt(n)
+  20           4      0.894427            6       1.341641
+  50           6      0.848528           10       1.414214
+ 100           9      0.900000           15       1.500000
+ 500          21      0.939149           36       1.609969
+1000          31      0.980306           52       1.644384
+asymptotic check n=10000: bound=171, ratio=1.710000
+asymptotic check n=100000: bound=545, ratio=1.723441
+asymptotic check n=1000000: bound=1730, ratio=1.730000

@@ -1,0 +1,16 @@
+ℹ [4/9] Replayed Lemma
+info: ././././Lemma.lean:20:0: 'OddRamsey.no_monochromatic_valid' depends on axioms: [propext, Quot.sound]
+info: ././././Lemma.lean:67:0: 'OddRamsey.no_valid_k7_r2_bv' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Lemma.lean:103:0: 'OddRamsey.no_valid_k7_r2' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+info: ././././Lemma.lean:115:0: 'OddRamsey.valid_implies_encoded_valid' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+ℹ [6/9] Replayed GeneralR2
+info: ././././GeneralR2.lean:28:0: 'OddRamsey.no_valid_r2_of_seven' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+ℹ [8/9] Built GeneralR2Kst
+info: ././././GeneralR2Kst.lean:114:0: 'OddRamsey.odd_binary_color' depends on axioms: [propext, Quot.sound]
+info: ././././GeneralR2Kst.lean:115:0: 'OddRamsey.count_parity' depends on axioms: [propext, Quot.sound]
+info: ././././GeneralR2Kst.lean:116:0: 'OddRamsey.valid_copy_color1' depends on axioms: [propext, Quot.sound]
+info: ././././GeneralR2Kst.lean:118:0: 'OddRamsey.crossing_xor' does not depend on any axioms
+info: ././././GeneralR2Kst.lean:119:0: 'OddRamsey.even_edge_incidence' does not depend on any axioms
+info: ././././GeneralR2Kst.lean:120:0: 'OddRamsey.crossing_double_count' depends on axioms: [propext]
+info: ././././GeneralR2Kst.lean:121:0: 'OddRamsey.parity_obstruction' depends on axioms: [propext]
+Build completed successfully.

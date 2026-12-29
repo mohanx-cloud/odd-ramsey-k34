@@ -1,0 +1,24 @@
+name = "odd_ramsey"
+version = "0.1.0"
+defaultTargets = ["Spec", "Lemma", "GeneralR2", "GeneralR2Kst", "GeneralR4", "UpperK7R5", "Sqrt3Lower"]
+
+[[lean_lib]]
+name = "Spec"
+
+[[lean_lib]]
+name = "Lemma"
+
+[[lean_lib]]
+name = "GeneralR2"
+
+[[lean_lib]]
+name = "GeneralR2Kst"
+
+[[lean_lib]]
+name = "GeneralR4"
+
+[[lean_lib]]
+name = "UpperK7R5"
+
+[[lean_lib]]
+name = "Sqrt3Lower"

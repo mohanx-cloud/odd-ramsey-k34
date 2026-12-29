@@ -1,0 +1,26 @@
+seed=20261229, restarts=3, steps=3000
+n=7 r=2: best violations=15 / 35; valid coloring not found
+n=7 r=3: best violations=5 / 35; valid coloring not found
+n=7 r=4: skipped (r^3 >= n^2)
+n=8 r=2: best violations=120 / 280; valid coloring not found
+n=8 r=3: best violations=46 / 280; valid coloring not found
+n=8 r=4: skipped (r^3 >= n^2)
+n=9 r=2: best violations=564 / 1260; valid coloring not found
+n=9 r=3: best violations=246 / 1260; valid coloring not found
+n=9 r=4: best violations=100 / 1260; valid coloring not found
+n=10 r=2: best violations=1972 / 4200; valid coloring not found
+n=10 r=3: best violations=914 / 4200; valid coloring not found
+n=10 r=4: best violations=398 / 4200; valid coloring not found
+n=11 r=2: best violations=5614 / 11550; valid coloring not found
+n=11 r=3: best violations=2650 / 11550; valid coloring not found
+n=11 r=4: best violations=1230 / 11550; valid coloring not found
+n=12 r=2: best violations=13480 / 27720; valid coloring not found
+n=12 r=3: best violations=6476 / 27720; valid coloring not found
+n=12 r=4: best violations=3156 / 27720; valid coloring not found
+n=13 r=2: best violations=29564 / 60060; valid coloring not found
+n=13 r=3: best violations=14548 / 60060; valid coloring not found
+n=13 r=4: best violations=6932 / 60060; valid coloring not found
+n=14 r=2: best violations=59416 / 120120; valid coloring not found
+n=14 r=3: best violations=29332 / 120120; valid coloring not found
+n=14 r=4: best violations=14336 / 120120; valid coloring not found
+No valid coloring found in this search; this does not prove nonexistence.

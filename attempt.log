@@ -1,0 +1,11 @@
+Attempt.lean:10:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  b ≥ 0
+  b - d ≥ 1
+  a ≥ 7
+where
+ a := ↑n
+ b := ↑n * ↑n
+ d := ↑(r * r) * ↑r
+'OddRamsey.main_theorem' depends on axioms: [sorryAx]
