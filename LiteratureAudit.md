@@ -1,0 +1,39 @@
+# Definition and literature audit: odd-Ramsey numbers for K_{3,4}
+
+Audit date: 29 December 2026. This is a focused search of the sources below, not a proof that no other result exists. The strongest lower bound explicitly stated in the sources found is `(1/√2 − o(1))√n`; a stronger `(1 − o(1))√n` follows directly from an inequality in its published proof. The best general upper bound located is `O(n^(5/6))`. Our `√3` deduction is stronger than both lower constants, conditional on the correctness of the paper deduction; its finite input is Lean-verified, but the asymptotic deduction is not. No novelty or priority claim follows from this search.
+
+## Definition audit of `Spec.lean`
+
+The standard definition is the least palette size in an edge-coloring of `K_n` for which each (not necessarily induced) copy of `K_{3,4}` has some color on an odd number of its 12 edges; see the definition in [Boyadzhiyska–Das–Lesgourgues–Petrova, European Journal of Combinatorics 131 (2026), 104235](https://doi.org/10.1016/j.ejc.2025.104235), and [Das–Wu, arXiv:2605.07322v2](https://arxiv.org/abs/2605.07322). `Valid` expresses the same property for positive `n` and `r`:
+
+| Lean item | Meaning and audit |
+|---|---|
+| `Fin n`, `Fin r` | Vertices and palette are indexed from 0 through `n−1` and `r−1`, rather than the conventional 1 through `n` and `r`. This relabeling has no mathematical effect. Unused palette colors are permitted; thus `r` is an upper bound on colors actually used. |
+| `c : Fin n → Fin n → Fin r` | This is a total function on ordered pairs, including diagonals. `edgeColor` always reads `c` at the smaller endpoint first, so it defines one color for each unordered edge. Reverse entries and diagonal values are irrelevant to `Valid`; `c` itself need not be symmetric or proper. Every ordinary edge coloring extends to such a `c` when `r > 0`. |
+| `a : Fin 3 → Fin n`, `b : Fin 4 → Fin n` | Injectivity of each map and disjointness of their images specify seven distinct vertices and all copies, including all choices of parts. The orderings merely repeat the same requirement; exchanging the names of the parts does not omit a copy. |
+| `OddCopy` | `flatMap` enumerates all 3×4 cross-edges exactly once; the filter counts occurrences of `k`, and remainder `1` modulo `2` means an odd count. Edges inside either part and edges outside the copy are ignored, as they must be for a subgraph copy. Requiring an induced copy in the host `K_n` would be a different, vacuous condition. |
+| `Valid` | Universally quantifies over all injective disjoint embeddings and requires an existential odd color separately for each copy. This matches the standard condition, including overlapping copies. |
+| `MainConjecture` | This is an additional eventual assertion `n² ≤ r³` for every valid coloring, not a definition of the odd-Ramsey number or a proved consequence of `Valid`. For positive `n`, it is equivalent to the eventual real inequality `R(n) ≥ n^(2/3)`, given existence of a minimum. |
+
+There are two small-parameter conventions to make explicit. For `n < 7`, there are no copies, so `Valid` is vacuous. However, for every `n > 0`, there is no function `Fin n → Fin n → Fin 0`, even at `n=1`, where an ordinary empty edge set admits an empty coloring. At `n=0`, the function to `Fin 0` exists. Thus if a palette of size zero is permitted, the Lean encoding has minimum 0 at `n=0`, minimum 1 at `n=1`, and minimum 1 for `2 ≤ n < 7`; the usual edge-function encoding has minimum 0 at both `n=0` and `n=1`. If color counts are defined to be positive, both give 1 throughout the vacuous range. None of this changes the asymptotic statement. `Spec.lean` defines validity and a conjecture, not the minimizing function `R(n)`; connecting a formal minimum to the standard number is a separate step.
+
+## Sources and bounds
+
+1. [Noga Alon, *Graph-Codes*, European Journal of Combinatorics 116 (2024), 103880](https://web.math.princeton.edu/~nalon/PDFS/graphcodes5.pdf): foundational graph-code motivation and parity-check constructions. Graph-code dimension or density bounds should not be identified automatically with an odd-Ramsey bound: parity checks may be arbitrary edge subsets rather than disjoint color classes.
+2. [Boyadzhiyska, Das, Lesgourgues and Petrova, journal version](https://www.sciencedirect.com/science/article/pii/S0195669825001246), Proposition 4.1, explicitly gives `R(n) ≥ (1/√2 − o(1))√n` for fixed `s=3,t=4`. Its Theorem 1.5 gives the weaker `1/√8`. The [2024 arXiv v1](https://arxiv.org/html/2410.05887v1) displays a different general Theorem 1.5, with `n/t` in place of `n/(2t)`, giving `1/2` here. Version and theorem must be specified; these displayed statements do not contradict the stronger journal Proposition 4.1.
+3. The **published proof**, before its simplifying maximum bound, states `(1−o(1))n ≤ r^( (s−1)/2 )(r+t−2)` for a minimum valid coloring. For `s=3,t=4`, this is `(1−o(1))n ≤ r(r+2)`; consequently `R(n) ≥ (1−o(1))√n`. This is our immediate deduction from the displayed proof inequality, not a bound advertised in its proposition. It already improves the `1/√2` headline constant, and is the strongest lower bound we located prior to the present project. See the [proof of Proposition 4.1](https://www.sciencedirect.com/science/article/pii/S0195669825001246).
+4. The same paper records the generalized-Ramsey upper bound `R(n) = O(n^((2s+2t−4)/(st)))`, originating in Axenovich–Füredi–Mubayi. For `(3,4)` this is `O(n^(5/6))`. One route is to require at least seven colors on each 12-edge copy: some color then appears once, hence oddly. This upper bound is asymptotic and has no quoted leading constant. See [the journal article, equation (1)](https://www.sciencedirect.com/science/article/pii/S0195669825001246) and [Crawford et al., introduction](https://arxiv.org/html/2507.19456v1).
+5. [Crawford, Heath, Henderschedt, Schwieder and Zerbib, arXiv:2507.19456v1](https://arxiv.org/abs/2507.19456) prove `r_odd(K_{n,n},K_{2,t}) = n/t + o(n)` and a multipartite hypergraph result. These use a bipartite or hypergraph host; they do not establish an upper bound for `K_{3,4}` in the complete host `K_n`. The paper reports the general `5/6` bound above.
+6. [Das and Wu, arXiv:2605.07322v2](https://arxiv.org/html/2605.07322v2), Theorem 1.3, improves exponents for fixed odd `s ≥ 3` and even `t ≥ 8`: `R(n,K_{s,t}) > n^[1/(s/2 + 1/(2 floor(t/8)))]` in the stated asymptotic regime. It does not apply at `t=4`, where `floor(t/8)=0`. In particular, its improved `K_{3,t}` exponents for larger even `t` cannot be substituted into `K_{3,4}`. The paper cites the earlier arXiv general theorem with the `n/t` constant, so its citation should not be conflated with the journal theorem's displayed constant.
+
+For `K_{3,4}`, combining the strongest located prior consequences gives
+
+\[
+ (1-o(1))\sqrt n\ \le R(n)\ \le O(n^{5/6}).
+\]
+
+Our [asymptotic proof](AsymptoticProof.md), if accepted, improves the lower side to `(√3−o(1))√n`, a factor `√3` over the prior proof's direct constant and `√6` over the journal proposition's displayed constant. It does not improve the exponent or settle the gap to `5/6`. The finite inequality it uses is kernel-checked; the deduction and the comparison of novelty need independent review. Searches and the cited sources did not establish that these bounds are globally optimal among all publications or preprints.
+
+## The finite witness
+
+`OddRamsey.exists_valid_k7_r5` in [UpperK7R5.lean](UpperK7R5.lean) proves the existence of a valid five-palette coloring on seven vertices, hence `R(7) ≤ 5` under the conventional positive-color definition. It is a finite upper bound, not an asymptotic construction or an exact-value result. I did not locate a published exact value for `R(7)` in the sources checked; absence from this focused search does not establish novelty. A lower bound or a proof that no four-coloring works would be needed to conclude equality.

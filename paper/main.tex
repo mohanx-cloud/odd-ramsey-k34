@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Rodd}{r_{\mathrm{odd}}}
+\title{A finite inequality for the odd-Ramsey number of $K_{3,4}$}
+\author{Mohan Hendrick \and Jackson Collins}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a kernel-checked finite inequality for colorings of $K_n$ in which every $K_{3,4}$ has a color occurring on an odd number of edges. A separate, unformalized asymptotic deduction gives the lower bound $(\sqrt3-o(1))\sqrt n$. We also report a kernel-checked five-coloring of $K_7$ with this property. The Lean proofs and the scope of their verification are described explicitly.
+\end{abstract}
+
+\section{Introduction and results}
+For graphs $G,H$, a coloring of $E(G)$ is \emph{$H$-odd} if every subgraph isomorphic to $H$ contains an odd number of edges of some color. Write $\Rodd(n,H)$ for the minimum number of colors in an $H$-odd coloring of $K_n$. Copies are not required to be induced. Colors may be unused. We take the minimum over positive palette sizes; in particular it is $1$ when $n<7$ and $H=K_{3,4}$. The notion arose in Alon's work on graph codes~\cite{alon}; see also~\cite{bdlp}.
+
+Set $m=n-1$, let $q=\lfloor m/r\rfloor$ and $h=m-rq$ for $n,r\ge1$, and define
+\begin{equation}\label{eq:B}
+ g_m(d)=\binom d2(m-d)+\binom d3,\qquad
+ B(n,r)=(r-h)g_m(q)+h g_m(q+1).
+\end{equation}
+Here and below binomial coefficients have their usual value, including zero when the lower index exceeds the upper index.
+
+\begin{theorem}[Verified finite inequality]\label{thm:finite}
+If an $r$-coloring of $K_n$ is $K_{3,4}$-odd, with $n,r\ge1$, then
+\begin{equation}\label{eq:finite}
+ n B(n,r)\le (r+2)\binom n3.
+\end{equation}
+\end{theorem}
+The corresponding Lean theorem covers all natural $n,r$, using natural-number subtraction, division, and remainder; its precise statement is given in Section~\ref{sec:formal}.
+
+\begin{corollary}[Asymptotic lower bound]\label{cor:asymp}
+As $n\to\infty$,
+\[
+ \Rodd(n,K_{3,4})\ge (\sqrt3-o(1))\sqrt n.
+\]
+\end{corollary}
+The proof of this corollary in Section~\ref{sec:asymp} is a mathematical deduction from Theorem~\ref{thm:finite}; it has not been formalized in Lean.
+
+\begin{theorem}[Verified finite upper bound]\label{thm:seven}
+$\Rodd(7,K_{3,4})\le5$.
+\end{theorem}
+The theorem is witnessed by an explicit coloring checked in Lean. It does not assert that five colors are necessary.
+
+\paragraph{Literature.}
+Boyadzhiyska, Das, Lesgourgues, and Petrova~\cite[Proposition 4.1]{bdlp} give the explicit lower bound $(1/\sqrt2-o(1))\sqrt n$ for $K_{3,4}$. Their proof gives the inequality $(1-o(1))n\le r(r+2)$ for a minimum coloring, which directly implies the stronger $(1-o(1))\sqrt n$. The general upper bound reported in~\cite{bdlp,crawford}, obtained from generalized Ramsey theory~\cite{afm}, is $O(n^{5/6})$. Corollary~\ref{cor:asymp} improves the preceding lower constants, while leaving the exponent gap open. We make no priority claim.
+
+Crawford et al.~\cite{crawford} study $K_{2,t}$ in the bipartite host $K_{n,n}$ and multipartite hypergraphs; their results do not give the above complete-host $K_{3,4}$ bounds. Das and Wu~\cite{daswu} improve lower-bound exponents for odd $s$ and even $t\ge8$; their theorem does not apply at $t=4$. The journal version of~\cite{bdlp} and its earlier arXiv version have different displayed general Theorem 1.5 bounds, so we refer to the journal proposition and its proof here.
+
+\section{The finite count}\label{sec:count}
+We describe the counting argument formalized in Theorem~\ref{thm:finite}. For a vertex $v$, call a triple $S$ of other vertices admissible if the three edges from $v$ to $S$ have a repeated color. Equivalently, precisely one color occurs an odd number of times among these three edges. If the degrees of $v$ in the $r$ colors are $d_1,\ldots,d_r$, then the exact number of admissible triples is
+\[
+ \sum_{i=1}^r\left[\binom{d_i}{2}(m-d_i)+\binom{d_i}{3}\right]
+ =\sum_i g_m(d_i).
+\]
+The two terms count the patterns $i,i,j$ with $j\ne i$ and $i,i,i$, respectively. Their sum is minimized by balanced degrees. Indeed, for $a\ge b+2$ and $a+b\le m$,
+\[
+ g_m(a-1)+g_m(b+1)-g_m(a)-g_m(b)
+ =-(a-b-1)(m-a-b)\le0.
+\]
+Each move strictly decreases the sum of squared degrees, so the process terminates at balanced degrees and gives $B(n,r)$ as the minimum. Thus there are at least $nB(n,r)$ vertex--triple incidences.
+
+Conversely, fix a triple $S$. Each admissible vertex outside $S$ has a unique odd color on its three edges to $S$. If there were at least $r+3$ such vertices, their odd colors would contain two disjoint equal-color pairs: otherwise the sum of the numbers of disjoint pairs across colors is at most one, so there are at most $r+2$ vertices. The four vertices in those pairs and $S$ form a $K_{3,4}$ with even multiplicity in every color, a contradiction. Hence each triple has at most $r+2$ incidences, proving~\eqref{eq:finite} by double counting.
+
+\section{Asymptotic deduction}\label{sec:asymp}
+We give a self-contained proof of Corollary~\ref{cor:asymp}. Let $n\to\infty$ along any sequence of valid colorings, and write $m=n-1$ and $r$ for the palette size. For $r\ge1$, the balanced degrees $d_i$ satisfy $\sum_i d_i=m$, $0\le d_i\le m$, and $d_i\le m/r+1$. Cauchy--Schwarz gives
+\begin{equation}\label{eq:squares}
+ \sum_i d_i(d_i-1)\ge m^2/r-m.
+\end{equation}
+For $0\le d\le m$,
+\[
+ g_m(d)=\frac{d(d-1)(3m-2d-2)}6
+ \ge \frac{d(d-1)(m-2)}6.
+\]
+For $m\ge3$, inserting this and~\eqref{eq:squares} into~\eqref{eq:finite}, then cancelling positive factors, gives
+\begin{equation}\label{eq:rough}
+ (m-2)(m/r-1)\le(r+2)(m-1).
+\end{equation}
+This rules out bounded $r$ along any sequence with $n\to\infty$: for bounded $r$, the left side grows quadratically and the right side linearly. If $r$ did not tend to infinity, it would be bounded along an infinite subsequence. Hence $r\to\infty$.
+
+If $r\ge n^{2/3}$, then $r/\sqrt n\ge n^{1/6}\to\infty$. On the remaining indices, $r/n\to0$ and $r\to\infty$. Eventually $r\le m$ and $m-m/r-1\ge0$. Since $g_m(d)\ge\binom d2(m-d)$, the balanced-degree bounds and~\eqref{eq:squares} yield
+\[
+ B(n,r)\ge\tfrac12(m-m/r-1)(m^2/r-m).
+\]
+Combining this with~\eqref{eq:finite} and dividing by positive factors gives
+\[
+ 3\left(1-\frac1r-\frac1m\right)\left(1-\frac rm\right)
+ \le\frac{r(r+2)}m\left(1-\frac1m\right).
+\]
+The left side tends to $3$; as $r\to\infty$ and $m/n\to1$, it follows that $\liminf r^2/n\ge3$. Taking square roots gives $\liminf r/\sqrt n\ge\sqrt3$. Combining the two cases and applying the conclusion to minimum colorings proves the corollary. Equivalently, for every $\varepsilon>0$, the bound $r\ge(\sqrt3-\varepsilon)\sqrt n$ holds for all sufficiently large $n$. Finite exceptional values, including $n<7$, do not affect it.
+
+\section{Formalization and reproducibility}\label{sec:formal}
+The standalone repository is \url{https://github.com/mohanx-cloud/odd-ramsey-k34}. The finite verified baseline is the frozen tag \texttt{v0.1-finite-verified}. The project pins Lean 4.19.0 and has no external Lake dependencies. In a checkout of that tag, run \texttt{lake build}. The relevant exact declarations are
+\begin{verbatim}
+OddRamsey.Sqrt3.finite_lower_bound
+OddRamsey.exists_valid_k7_r5
+\end{verbatim}
+The first asserts the inequality for all natural $n,r$ and every function \texttt{c : Fin n -> Fin n -> Fin r} satisfying \texttt{Valid c}. It uses the Pascal-recursive binomial coefficient and the natural-number version of~\eqref{eq:B}, with $m=n-1$, $q=m/r$, and $h=m\%r$. For $n,r\ge1$, the displayed formula for $B$ agrees with Lean's natural-number truncated subtraction: the balanced degrees are at most $m$, and when $r=1$ the unused $g_m(q+1)$ term has coefficient zero. The second asserts the existence of such a valid function for $n=7,r=5$. Their proof dependencies contain no \texttt{sorryAx}. After \texttt{lake build}, the following prints their axiom dependencies:
+\begin{verbatim}
+cat > /tmp/odd-ramsey-axioms.lean <<'LEAN'
+import UpperK7R5
+import Sqrt3Lower
+#print axioms OddRamsey.exists_valid_k7_r5
+#print axioms OddRamsey.Sqrt3.finite_lower_bound
+LEAN
+lake env lean /tmp/odd-ramsey-axioms.lean
+\end{verbatim}
+The exact output for these two declarations is
+\begingroup\fontsize{7}{8}\selectfont
+\begin{verbatim}
+'OddRamsey.exists_valid_k7_r5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddRamsey.Sqrt3.finite_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{verbatim}
+\endgroup
+These are Lean's standard axioms; this does not make the unformalized asymptotic proof kernel-checked.
+
+The specification represents an unordered edge by reading the ordered-pair function at the smaller endpoint first. Values on the diagonal and reverse ordered pairs are irrelevant. The parts of a copy are injectively enumerated and disjoint. For $n>0$ a function into \texttt{Fin 0} cannot exist, even when $n=1$ and the usual edge set is empty; if zero-color empty edge colorings are allowed, this differs from the ordinary edge-function convention at $n=1$. Our positive-palette convention removes that discrepancy. At $n=0$ a zero-palette Lean function exists, but our positive-palette convention still gives minimum one. Neither affects the asymptotic result.
+
+\texttt{GeneralR2.lean} proves that no valid two-coloring exists for $n\ge7$. \texttt{GeneralR2Kst.lean} verifies general cyclic-cut parity lemmas and a two-color obstruction for odd $s$ and even $t$ \emph{under an explicit edge-encoding hypothesis}; it does not by that declaration alone prove the unconditional general $K_{s,t}$ statement. \texttt{GeneralR4.lean} verifies a seven-vertex $\mathbb F_2^3$ signature example showing a limitation of one restricted cut argument, and also verifies that another cut vanishes; it is not a valid four-coloring witness. The files and theorem statements give the authoritative scope.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{alon} N. Alon, \emph{Graph-codes}, European J. Combin. 116 (2024), 103880. \url{https://web.math.princeton.edu/~nalon/PDFS/graphcodes5.pdf}.
+\bibitem{afm} M. Axenovich, Z. F\"uredi, and D. Mubayi, \emph{On generalized Ramsey theory: the bipartite case}, J. Combin. Theory Ser. B 79 (2000), 66--86.
+\bibitem{bdlp} S. Boyadzhiyska, S. Das, T. Lesgourgues, and K. Petrova, \emph{Odd-Ramsey numbers of complete bipartite graphs}, European J. Combin. 131 (2026), 104235. \url{https://doi.org/10.1016/j.ejc.2025.104235}.
+\bibitem{crawford} N. Crawford, E. Heath, O. Henderschedt, C. Schwieder, and S. Zerbib, \emph{Odd Ramsey numbers of multipartite graphs and hypergraphs}, arXiv:2507.19456v1 (2025).
+\bibitem{daswu} S. Das and Y.-S. Wu, \emph{New results on the odd- and unique-Ramsey numbers}, arXiv:2605.07322v2 (2026).
+\end{thebibliography}
+\end{document}
