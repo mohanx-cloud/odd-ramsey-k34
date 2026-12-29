@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage[margin=1in]{geometry}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -43,7 +43,7 @@ The proof of this corollary in Section~\ref{sec:asymp} is a mathematical deducti
 \begin{theorem}[Verified finite upper bound]\label{thm:seven}
 $\Rodd(7,K_{3,4})\le5$.
 \end{theorem}
-The theorem is witnessed by an explicit coloring checked in Lean. It does not assert that five colors are necessary.
+Lean verifies the existence of an explicit function satisfying \texttt{Valid}; the graph-to-specification translation in Section~\ref{sec:formal} interprets it as the stated upper bound. The theorem does not assert that five colors are necessary.
 
 \paragraph{Literature.}
 Boyadzhiyska, Das, Lesgourgues, and Petrova~\cite[Proposition 4.1]{bdlp} give the explicit lower bound $(1/\sqrt2-o(1))\sqrt n$ for $K_{3,4}$. Their proof gives the inequality $(1-o(1))n\le r(r+2)$ for a minimum coloring, which directly implies the stronger $(1-o(1))\sqrt n$. The general upper bound reported in~\cite{bdlp,crawford}, obtained from generalized Ramsey theory~\cite{afm}, is $O(n^{5/6})$. Corollary~\ref{cor:asymp} improves the preceding lower constants, while leaving the exponent gap open. We make no priority claim.
@@ -70,7 +70,7 @@ We give a self-contained proof of Corollary~\ref{cor:asymp}. Let $n\to\infty$ al
 \begin{equation}\label{eq:squares}
  \sum_i d_i(d_i-1)\ge m^2/r-m.
 \end{equation}
-For $0\le d\le m$,
+For integers $0\le d\le m$,
 \[
  g_m(d)=\frac{d(d-1)(3m-2d-2)}6
  \ge \frac{d(d-1)(m-2)}6.
@@ -90,7 +90,7 @@ Combining this with~\eqref{eq:finite} and dividing by positive factors gives
  3\left(1-\frac1r-\frac1m\right)\left(1-\frac rm\right)
  \le\frac{r(r+2)}m\left(1-\frac1m\right).
 \]
-The left side tends to $3$; as $r\to\infty$ and $m/n\to1$, it follows that $\liminf r^2/n\ge3$. Taking square roots gives $\liminf r/\sqrt n\ge\sqrt3$. Combining the two cases and applying the conclusion to minimum colorings proves the corollary. Equivalently, for every $\varepsilon>0$, the bound $r\ge(\sqrt3-\varepsilon)\sqrt n$ holds for all sufficiently large $n$. Finite exceptional values, including $n<7$, do not affect it.
+The left side tends to $3$; as $r\to\infty$ and $m/n\to1$, it follows that $\liminf r^2/n\ge3$. Taking square roots gives $\liminf r/\sqrt n\ge\sqrt3$. Combining the two cases and applying the conclusion to minimum colorings proves the corollary. Equivalently, for every $\varepsilon>0$, the bound $r\ge(\sqrt3-\varepsilon)\sqrt n$ holds for every valid coloring of $K_n$ and all sufficiently large $n$. Finite exceptional values, including $n<7$, do not affect it.
 
 \section{Formalization and reproducibility}\label{sec:formal}
 The standalone repository is \url{https://github.com/mohanx-cloud/odd-ramsey-k34}. The finite verified baseline is the frozen tag \texttt{v0.1-finite-verified}. The project pins Lean 4.19.0 and has no external Lake dependencies. In a checkout of that tag, run \texttt{lake build}. The relevant exact declarations are
@@ -117,7 +117,7 @@ The exact output for these two declarations is
 \endgroup
 These are Lean's standard axioms; this does not make the unformalized asymptotic proof kernel-checked.
 
-The specification represents an unordered edge by reading the ordered-pair function at the smaller endpoint first. Values on the diagonal and reverse ordered pairs are irrelevant. The parts of a copy are injectively enumerated and disjoint. For $n>0$ a function into \texttt{Fin 0} cannot exist, even when $n=1$ and the usual edge set is empty; if zero-color empty edge colorings are allowed, this differs from the ordinary edge-function convention at $n=1$. Our positive-palette convention removes that discrepancy. At $n=0$ a zero-palette Lean function exists, but our positive-palette convention still gives minimum one. Neither affects the asymptotic result.
+The specification represents an unordered edge by reading the ordered-pair function at the smaller endpoint first. Values on the diagonal and reverse ordered pairs are irrelevant. The parts of a copy are injectively enumerated and disjoint. For $n>0$ a function \texttt{Fin n -> Fin n -> Fin 0} cannot exist, even when $n=1$ and the usual edge set is empty; if zero-color empty edge colorings are allowed, this differs from the ordinary edge-function convention at $n=1$. Our positive-palette convention removes that discrepancy. At $n=0$ a zero-palette Lean function exists, but our positive-palette convention still gives minimum one. Neither affects the asymptotic result.
 
 \texttt{GeneralR2.lean} proves that no valid two-coloring exists for $n\ge7$. \texttt{GeneralR2Kst.lean} verifies general cyclic-cut parity lemmas and a two-color obstruction for odd $s$ and even $t$ \emph{under an explicit edge-encoding hypothesis}; it does not by that declaration alone prove the unconditional general $K_{s,t}$ statement. \texttt{GeneralR4.lean} verifies a seven-vertex $\mathbb F_2^3$ signature example showing a limitation of one restricted cut argument, and also verifies that another cut vanishes; it is not a valid four-coloring witness. The files and theorem statements give the authoritative scope.
 
